@@ -1,0 +1,87 @@
+---
+import { siteConfig } from '../data/siteConfig';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = true } = Astro.props;
+const menuHref = isHome ? '#speisekarte' : withBase('/#speisekarte');
+const infoHref = isHome ? '#lieferinfos' : withBase('/#lieferinfos');
+---
+
+<nav
+  aria-label="Mobile Schnellnavigation"
+  class="fixed bottom-0 inset-x-0 z-40 md:hidden border-t border-border-subtle bg-white/95 backdrop-blur-md pb-safe shadow-[0_-4px_20px_-8px_rgba(0,0,0,0.12)]"
+>
+  <div class="grid grid-cols-4 h-16">
+    <!-- Speisekarte -->
+    <a
+      href={menuHref}
+      class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-ink-muted hover:text-brand active:text-brand transition-colors"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2v0a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/>
+      </svg>
+      <span>Speisekarte</span>
+    </a>
+
+    <!-- Infos & Route -->
+    <a
+      href={infoHref}
+      class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-ink-muted hover:text-brand active:text-brand transition-colors"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+      </svg>
+      <span>Infos</span>
+    </a>
+
+    <!-- Call -->
+    <a
+      href={`tel:${siteConfig.phone.e164}`}
+      class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-ink-muted hover:text-brand active:text-brand transition-colors"
+    >
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+      </svg>
+      <span>Anrufen</span>
+    </a>
+
+    <!-- Cart -->
+    {isHome ? (
+      <button
+        type="button"
+        data-open-cart
+        class="relative flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-brand active:scale-95 transition-transform cursor-pointer"
+        aria-label="Warenkorb öffnen"
+      >
+        <div class="relative">
+          <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span
+            id="mobile-cart-badge"
+            class="hidden absolute -top-2 -right-2.5 inline-flex h-4.5 min-w-4.5 items-center justify-center rounded-full bg-brand px-1 text-[10px] font-extrabold text-white tabular-nums"
+          >
+            0
+          </span>
+        </div>
+        <span class="js-cart-total-label tabular-nums">Warenkorb</span>
+      </button>
+    ) : (
+      <a
+        href={menuHref}
+        class="flex flex-col items-center justify-center gap-0.5 text-[11px] font-bold text-brand"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+          <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+        </svg>
+        <span>Bestellen</span>
+      </a>
+    )}
+  </div>
+</nav>

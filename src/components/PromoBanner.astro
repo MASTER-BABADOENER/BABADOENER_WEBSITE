@@ -1,0 +1,102 @@
+---
+import { siteConfig } from '../data/siteConfig';
+const { promo } = siteConfig;
+---
+
+{promo.enabled && (
+  <div
+    id="opening-promo-banner"
+    data-starts-at={promo.startsAtIso}
+    data-ends-at={promo.endsAtIso}
+    data-live-title={promo.promoDayLiveTitle}
+    data-live-detail={promo.promoDayLiveDetail}
+    class="relative z-40 bg-gradient-to-r from-[#B91C1C] via-[#D91B1B] to-[#C2410C] text-white border-b border-amber-400/40"
+  >
+    <div class="mx-auto max-w-6xl px-4 py-2.5 sm:px-6">
+      <div class="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:justify-between">
+        <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-center sm:text-left justify-center sm:justify-start">
+          <span class="inline-flex items-center gap-1 rounded-full bg-amber-400 px-2.5 py-0.5 text-[11px] font-extrabold uppercase tracking-wider text-stone-950 shadow-xs">
+            ★ <span id="promo-badge-title">{promo.title}</span>
+          </span>
+          <p id="promo-copy" class="text-xs sm:text-sm font-semibold leading-snug">
+            <span class="font-extrabold text-amber-200">{promo.dealLabel}</span>{' '}
+            <span class="line-through text-white/75 text-xs">{promo.originalPriceLabel}</span>
+            <span class="hidden md:inline text-white/90 font-normal"> · {promo.condition}</span>
+          </p>
+        </div>
+
+        <div
+          id="promo-countdown"
+          class="flex items-center justify-center gap-1.5 text-[11px] font-bold tabular-nums shrink-0"
+          aria-live="polite"
+        >
+          <span class="rounded-md bg-black/25 px-2 py-0.5">
+            <span id="cd-days">--</span>T
+          </span>
+          <span class="text-amber-300">:</span>
+          <span class="rounded-md bg-black/25 px-2 py-0.5">
+            <span id="cd-hours">--</span>Std
+          </span>
+          <span class="text-amber-300">:</span>
+          <span class="rounded-md bg-black/25 px-2 py-0.5">
+            <span id="cd-mins">--</span>Min
+          </span>
+        </div>
+      </div>
+      <p class="mt-0.5 text-center text-[11px] text-amber-100/95 md:hidden">
+        {promo.condition}
+      </p>
+    </div>
+  </div>
+)}
+
+<script is:inline>
+  (function () {
+    const banner = document.getElementById('opening-promo-banner');
+    if (!banner) return;
+
+    const startsAt = Date.parse(banner.dataset.startsAt || '');
+    const endsAt = Date.parse(banner.dataset.endsAt || '');
+    const badgeEl = document.getElementById('promo-badge-title');
+    const copyEl = document.getElementById('promo-copy');
+    const countdownEl = document.getElementById('promo-countdown');
+    const daysEl = document.getElementById('cd-days');
+    const hoursEl = document.getElementById('cd-hours');
+    const minsEl = document.getElementById('cd-mins');
+
+    function updatePromo() {
+      const now = Date.now();
+
+      // Promo beendet -> komplett ausblenden
+      if (Number.isFinite(endsAt) && now > endsAt) {
+        banner.style.display = 'none';
+        return;
+      }
+
+      // Während des Eröffnungstages (30.12.2026 bis 22:00 Uhr MEZ)
+      if (Number.isFinite(startsAt) && now >= startsAt) {
+        if (badgeEl) badgeEl.textContent = banner.dataset.liveTitle || 'HEUTE NEUERÖFFNUNG!';
+        if (copyEl) copyEl.textContent = banner.dataset.liveDetail || '';
+        const diff = Math.max(0, endsAt - now);
+        const hrs = Math.floor(diff / 3600000);
+        const mins = Math.floor((diff % 3600000) / 60000);
+        if (countdownEl) {
+          countdownEl.innerHTML = `<span class="rounded-md bg-black/25 px-2.5 py-0.5">Noch ${hrs} Std ${mins} Min</span>`;
+        }
+        return;
+      }
+
+      // Countdown bis zur Eröffnung
+      const diff = Math.max(0, startsAt - now);
+      const days = Math.floor(diff / 86400000);
+      const hours = Math.floor((diff % 86400000) / 3600000);
+      const mins = Math.floor((diff % 3600000) / 60000);
+      if (daysEl) daysEl.textContent = String(days).padStart(2, '0');
+      if (hoursEl) hoursEl.textContent = String(hours).padStart(2, '0');
+      if (minsEl) minsEl.textContent = String(mins).padStart(2, '0');
+    }
+
+    updatePromo();
+    setInterval(updatePromo, 30000);
+  })();
+</script>

@@ -1,0 +1,128 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBottomNav from '../components/MobileBottomNav.astro';
+import { siteConfig } from '../data/siteConfig';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title={`Impressum – ${siteConfig.brandName} Nienburg (Weser)`}
+  description={`Impressum und Pflichtangaben gemäß § 5 DDG für ${siteConfig.brandName}, Inhaber ${siteConfig.owner}, ${siteConfig.address.full}.`}
+  canonicalPath="/impressum/"
+>
+  <Header isHome={false} />
+
+  <main id="main-content" class="flex-1 bg-surface-warm py-10 sm:py-14">
+    <article class="mx-auto max-w-3xl px-4 sm:px-6">
+      <a
+        href={withBase('/')}
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-ink-muted hover:text-brand transition-colors mb-6"
+      >
+        ← Zurück zur Startseite
+      </a>
+
+      <div class="rounded-3xl border border-border-subtle bg-white p-6 sm:p-10 shadow-sm space-y-8">
+        <header class="border-b border-border-subtle pb-5">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-brand">Rechtliches</p>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mt-1">
+            Impressum
+          </h1>
+          <p class="mt-2 text-xs text-ink-muted">Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)</p>
+        </header>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">Anbieter</h2>
+          <p>
+            <strong>{siteConfig.brandName}</strong><br />
+            Inhaber: {siteConfig.owner}<br />
+            {siteConfig.address.street}<br />
+            {siteConfig.address.postalCode} {siteConfig.address.city}<br />
+            {siteConfig.address.country}
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">Kontakt</h2>
+          <p>
+            Telefon / Bestellhotline:{' '}
+            <a href={`tel:${siteConfig.phone.e164}`} class="font-semibold text-brand hover:underline">
+              {siteConfig.phone.display}
+            </a><br />
+            E-Mail:{' '}
+            <a href={`mailto:${siteConfig.email}`} class="font-semibold text-brand hover:underline">
+              {siteConfig.email}
+            </a>
+          </p>
+        </section>
+
+        {siteConfig.vatId && (
+          <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+            <h2 class="font-display text-lg font-extrabold text-ink">Umsatzsteuer-ID</h2>
+            <p>
+              Umsatzsteuer-Identifikationsnummer gemäß § 27 a Umsatzsteuergesetz:<br />
+              <strong>{siteConfig.vatId}</strong>
+            </p>
+          </section>
+        )}
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">
+            Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
+          </h2>
+          <p>
+            {siteConfig.owner}<br />
+            {siteConfig.address.street}<br />
+            {siteConfig.address.postalCode} {siteConfig.address.city}
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">
+            Verbraucherstreitbeilegung / Universalschlichtungsstelle
+          </h2>
+          <p class="text-ink-muted">
+            Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer
+            Verbraucherschlichtungsstelle teilzunehmen (§ 36 VSBG).
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">Hinweis zu Preisen, Allergenen & Abbildungen</h2>
+          <p class="text-ink-muted">
+            Alle Preise verstehen sich in Euro inklusive der gesetzlichen Mehrwertsteuer. Getränke
+            werden zuzüglich 0,25 € Pfand berechnet. Informationen zu Allergenen und Zusatzstoffen
+            gemäß LMIV finden Sie direkt auf unserer Startseite unter „Allergene & Zusatzstoffe“
+            sowie an jedem Gericht. Bildplatzhalter dienen bis zur Hinterlegung von Originalfotos
+            lediglich der Orientierung. Änderungen und Irrtümer vorbehalten.
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">Haftung für Inhalte & Links</h2>
+          <p class="text-ink-muted">
+            Als Diensteanbieter sind wir gemäß § 7 Abs. 1 DDG für eigene Inhalte auf diesen Seiten
+            nach den allgemeinen Gesetzen verantwortlich. Verpflichtungen zur Entfernung oder
+            Sperrung der Nutzung von Informationen nach den allgemeinen Gesetzen bleiben hiervon
+            unberührt. Unsere Website enthält Links zu externen Websites Dritter (z. B. Google Maps
+            oder WhatsApp), auf deren Inhalte wir keinen Einfluss haben. Für die Inhalte der
+            verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">Urheberrecht</h2>
+          <p class="text-ink-muted">
+            Die durch den Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen
+            dem deutschen Urheberrecht. Das Logo „Baba Döner“ sowie sämtliche Texte und Daten
+            dürfen ohne ausdrückliche Zustimmung nicht vervielfältigt oder gewerblich genutzt werden.
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <Footer isHome={false} />
+  <MobileBottomNav isHome={false} />
+</BaseLayout>

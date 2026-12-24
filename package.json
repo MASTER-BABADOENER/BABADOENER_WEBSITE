@@ -1,0 +1,24 @@
+{
+  "name": "baba-doener-nienburg",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "assets": "node scripts/generate-assets.mjs"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.3.0",
+    "@fontsource-variable/outfit": "^5.2.5",
+    "@fontsource-variable/plus-jakarta-sans": "^5.2.5",
+    "@tailwindcss/vite": "^4.1.4",
+    "astro": "^5.6.0",
+    "tailwindcss": "^4.1.4"
+  },
+  "devDependencies": {
+    "sharp": "^0.34.1",
+    "typescript": "^5.8.3"
+  }
+}

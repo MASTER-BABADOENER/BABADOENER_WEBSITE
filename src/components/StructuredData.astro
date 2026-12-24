@@ -1,0 +1,99 @@
+---
+import { siteConfig } from '../data/siteConfig';
+import { MENU_CATEGORIES, MENU_ITEMS } from '../data/menu';
+import { getAbsoluteUrl } from '../utils/paths';
+
+const site = Astro.site;
+const homeUrl = getAbsoluteUrl('/', site);
+const logoUrl = getAbsoluteUrl('/images/logo-baba-doener.png', site);
+const ogImageUrl = getAbsoluteUrl('/images/og-share.png', site);
+
+const hasMenuSection = MENU_CATEGORIES.map((category) => {
+  const items = MENU_ITEMS.filter((i) => i.categoryId === category.id);
+  return {
+    '@type': 'MenuSection',
+    name: category.name,
+    description: category.subtitle,
+    hasMenuItem: items.map((item) => {
+      const base: Record<string, unknown> = {
+        '@type': 'MenuItem',
+        name: item.name,
+        description: item.pfand
+          ? `${item.description} (zzgl. ${item.pfand.toFixed(2).replace('.', ',')} € Pfand)`
+          : item.description,
+      };
+
+      if (item.variants && item.variants.length > 0) {
+        base.offers = item.variants.map((v) => ({
+          '@type': 'Offer',
+          name: v.label,
+          price: v.price.toFixed(2),
+          priceCurrency: 'EUR',
+          availability: 'https://schema.org/InStock',
+        }));
+      } else {
+        base.offers = {
+          '@type': 'Offer',
+          price: item.price.toFixed(2),
+          priceCurrency: 'EUR',
+          availability: 'https://schema.org/InStock',
+        };
+      }
+
+      return base;
+    }),
+  };
+});
+
+const restaurantSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  '@id': `${homeUrl}#restaurant`,
+  name: siteConfig.brandName,
+  description: siteConfig.heroSubheadline,
+  url: homeUrl,
+  logo: logoUrl,
+  image: [ogImageUrl, logoUrl],
+  telephone: siteConfig.phone.e164,
+  email: siteConfig.email,
+  priceRange: '€',
+  servesCuisine: ['Türkisch', 'Döner', 'Pizza', 'Fast Food'],
+  paymentAccepted: 'Cash',
+  currenciesAccepted: 'EUR',
+  hasMap: siteConfig.mapsUrl,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: siteConfig.address.street,
+    postalCode: siteConfig.address.postalCode,
+    addressLocality: siteConfig.address.city,
+    addressRegion: 'Niedersachsen',
+    addressCountry: siteConfig.address.countryCode,
+  },
+  areaServed: [
+    {
+      '@type': 'City',
+      name: 'Nienburg (Weser)',
+    },
+  ],
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: siteConfig.openingHours.schemaDays,
+      opens: siteConfig.openingHours.schemaOpens,
+      closes: siteConfig.openingHours.schemaCloses,
+    },
+  ],
+  founder: {
+    '@type': 'Person',
+    name: siteConfig.owner,
+  },
+  hasMenu: {
+    '@type': 'Menu',
+    name: `${siteConfig.brandName} Speisekarte`,
+    url: `${homeUrl}#speisekarte`,
+    hasMenuSection,
+  },
+};
+---
+
+<script type="application/ld+json" set:html={JSON.stringify(restaurantSchema)} />

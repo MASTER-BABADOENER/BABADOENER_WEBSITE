@@ -1,0 +1,161 @@
+---
+import { siteConfig } from '../data/siteConfig';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = true } = Astro.props;
+const menuHref = isHome ? '#speisekarte' : withBase('/#speisekarte');
+const deliveryHref = isHome ? '#lieferinfos' : withBase('/#lieferinfos');
+const locationHref = isHome ? '#standort' : withBase('/#standort');
+---
+
+<header
+  id="site-header"
+  class="sticky top-0 z-30 border-b border-border-subtle/80 bg-white/92 backdrop-blur-md transition-shadow"
+>
+  <div class="mx-auto flex h-16 sm:h-[72px] max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
+    <!-- Logo -->
+    <a
+      href={withBase('/')}
+      class="flex items-center gap-3 shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-brand rounded-lg"
+      aria-label={`${siteConfig.brandName} – Startseite`}
+    >
+      <img
+        src={withBase('/images/logo-baba-doener.webp')}
+        alt={`${siteConfig.brandName} Logo`}
+        width="180"
+        height="49"
+        class="h-10 sm:h-12 w-auto object-contain"
+        decoding="async"
+      />
+    </a>
+
+    <!-- Live Opening Status (desktop + tablet) -->
+    <div
+      id="open-status-pill"
+      data-open-hour={siteConfig.openingHours.openHour}
+      data-close-hour={siteConfig.openingHours.closeHour}
+      data-tz={siteConfig.openingHours.timezone}
+      class="hidden lg:inline-flex items-center gap-2 rounded-full border border-stone-200 bg-stone-50 px-3 py-1 text-xs font-semibold text-stone-700"
+    >
+      <span id="open-status-dot" class="h-2 w-2 rounded-full bg-emerald-500"></span>
+      <span id="open-status-text">Täglich {siteConfig.openingHours.displayTime}</span>
+    </div>
+
+    <!-- Desktop Nav -->
+    <nav class="hidden md:flex items-center gap-1 lg:gap-2" aria-label="Hauptnavigation">
+      <a
+        href={menuHref}
+        class="rounded-full px-3 py-2 text-sm font-semibold text-ink-muted hover:bg-stone-100 hover:text-ink transition-colors"
+      >
+        Speisekarte
+      </a>
+      <a
+        href={deliveryHref}
+        class="rounded-full px-3 py-2 text-sm font-semibold text-ink-muted hover:bg-stone-100 hover:text-ink transition-colors"
+      >
+        Lieferinfos
+      </a>
+      <a
+        href={locationHref}
+        class="rounded-full px-3 py-2 text-sm font-semibold text-ink-muted hover:bg-stone-100 hover:text-ink transition-colors"
+      >
+        Standort
+      </a>
+      {isHome && (
+        <button
+          type="button"
+          data-open-allergens
+          class="rounded-full px-3 py-2 text-sm font-semibold text-ink-muted hover:bg-stone-100 hover:text-ink transition-colors cursor-pointer"
+        >
+          Allergene
+        </button>
+      )}
+    </nav>
+
+    <!-- Right Actions -->
+    <div class="flex items-center gap-2">
+      <!-- Phone Call button on compact mobile header -->
+      <a
+        href={`tel:${siteConfig.phone.e164}`}
+        class="inline-flex md:hidden items-center gap-1.5 rounded-full border border-stone-200 bg-stone-50 px-3 py-1.5 text-xs font-bold text-ink hover:bg-stone-100 transition-colors"
+        aria-label={`Anrufen: ${siteConfig.phone.display}`}
+      >
+        <svg class="h-3.5 w-3.5 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+        </svg>
+        <span>Anrufen</span>
+      </a>
+
+      <!-- Desktop Cart Trigger -->
+      {isHome ? (
+        <button
+          type="button"
+          data-open-cart
+          class="hidden md:inline-flex items-center gap-2.5 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white shadow-sm shadow-brand/25 hover:bg-brand-dark active:scale-[0.98] transition-all cursor-pointer"
+          aria-label="Warenkorb öffnen"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="8" cy="21" r="1"/><circle cx="19" cy="21" r="1"/>
+            <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"/>
+          </svg>
+          <span class="js-cart-total-label tabular-nums">0,00 €</span>
+          <span class="js-cart-count inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-extrabold text-brand tabular-nums">
+            0
+          </span>
+        </button>
+      ) : (
+        <a
+          href={menuHref}
+          class="hidden md:inline-flex items-center gap-2 rounded-full bg-brand px-4 py-2 text-sm font-bold text-white shadow-sm hover:bg-brand-dark transition-colors"
+        >
+          Zur Speisekarte
+        </a>
+      )}
+    </div>
+  </div>
+</header>
+
+<script is:inline>
+  (function () {
+    const pill = document.getElementById('open-status-pill');
+    const dot = document.getElementById('open-status-dot');
+    const text = document.getElementById('open-status-text');
+    if (!pill || !dot || !text) return;
+
+    function updateStatus() {
+      try {
+        const tz = pill.dataset.tz || 'Europe/Berlin';
+        const openHour = Number(pill.dataset.openHour || 11);
+        const closeHour = Number(pill.dataset.closeHour || 22);
+        const formatter = new Intl.DateTimeFormat('de-DE', {
+          timeZone: tz,
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        });
+        const parts = formatter.formatToParts(new Date());
+        const hour = Number(parts.find((p) => p.type === 'hour')?.value ?? '12');
+        const minute = Number(parts.find((p) => p.type === 'minute')?.value ?? '0');
+        const currentMinutes = hour * 60 + minute;
+        const isOpen = currentMinutes >= openHour * 60 && currentMinutes < closeHour * 60;
+
+        if (isOpen) {
+          dot.className = 'h-2 w-2 rounded-full bg-emerald-500';
+          text.textContent = `Jetzt geöffnet · bis ${String(closeHour).padStart(2, '0')}:00 Uhr`;
+        } else {
+          dot.className = 'h-2 w-2 rounded-full bg-amber-500';
+          text.textContent = `Öffnet um ${String(openHour).padStart(2, '0')}:00 Uhr`;
+        }
+      } catch {
+        // Fallback text stays intact
+      }
+    }
+
+    updateStatus();
+    setInterval(updateStatus, 60000);
+  })();
+</script>

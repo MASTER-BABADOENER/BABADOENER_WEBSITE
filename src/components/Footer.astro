@@ -1,0 +1,92 @@
+---
+import { siteConfig } from '../data/siteConfig';
+import { withBase } from '../utils/paths';
+
+interface Props {
+  isHome?: boolean;
+}
+
+const { isHome = true } = Astro.props;
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-auto bg-ink text-stone-300 pb-24 md:pb-10 pt-12">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3 border-b border-stone-800 pb-10">
+      <!-- Brand -->
+      <div>
+        <div class="inline-block rounded-xl bg-white px-3 py-2">
+          <img
+            src={withBase('/images/logo-baba-doener.webp')}
+            alt={`${siteConfig.brandName} Logo`}
+            width="160"
+            height="44"
+            class="h-9 w-auto object-contain"
+            loading="lazy"
+          />
+        </div>
+        <p class="mt-4 text-sm text-stone-400 leading-relaxed max-w-xs">
+          {siteConfig.tagline} – frisch zubereitet in {siteConfig.address.city}.
+        </p>
+      </div>
+
+      <!-- Contact -->
+      <div class="text-sm space-y-2">
+        <p class="font-display text-base font-bold text-white">Kontakt & Standort</p>
+        <p>{siteConfig.address.full}</p>
+        <p>
+          Telefon / WhatsApp:{' '}
+          <a href={`tel:${siteConfig.phone.e164}`} class="font-semibold text-white hover:text-amber-400 transition-colors">
+            {siteConfig.phone.display}
+          </a>
+        </p>
+        <p>
+          E-Mail:{' '}
+          <a href={`mailto:${siteConfig.email}`} class="font-semibold text-white hover:text-amber-400 transition-colors">
+            {siteConfig.email}
+          </a>
+        </p>
+        <p class="text-stone-400">{siteConfig.openingHours.displayDays}: {siteConfig.openingHours.displayTime}</p>
+      </div>
+
+      <!-- Links & Legal -->
+      <div class="text-sm space-y-2">
+        <p class="font-display text-base font-bold text-white">Rechtliches & Service</p>
+        <ul class="space-y-2">
+          <li>
+            <a href={withBase('/impressum/')} class="hover:text-white transition-colors">
+              Impressum
+            </a>
+          </li>
+          <li>
+            <a href={withBase('/datenschutz/')} class="hover:text-white transition-colors">
+              Datenschutzerklärung
+            </a>
+          </li>
+          {isHome && (
+            <li>
+              <button type="button" data-open-allergens class="hover:text-white transition-colors cursor-pointer">
+                Allergene & Zusatzstoffe
+              </button>
+            </li>
+          )}
+          <li>
+            <a
+              href={siteConfig.mapsUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="hover:text-white transition-colors"
+            >
+              Anfahrt (Google Maps) ↗
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-stone-500">
+      <p>© {year} {siteConfig.brandName} · Inh. {siteConfig.owner}</p>
+      <p>Alle Preise in Euro inkl. gesetzlicher MwSt. · {siteConfig.delivery.paymentNote}</p>
+    </div>
+  </div>
+</footer>

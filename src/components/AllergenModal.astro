@@ -1,0 +1,107 @@
+---
+import { ALLERGENS, ADDITIVES, ALLERGEN_DISCLAIMER } from '../data/menu';
+---
+
+<div
+  id="allergen-modal"
+  class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="allergen-modal-title"
+>
+  <div id="allergen-backdrop" class="sheet-backdrop fixed inset-0 bg-black/50 backdrop-blur-[2px] opacity-0"></div>
+  <div
+    id="allergen-panel"
+    class="sheet-panel relative z-10 flex w-full sm:max-w-2xl max-h-[88dvh] flex-col rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl translate-y-full sm:translate-y-4 sm:opacity-0 overflow-hidden"
+  >
+    <div class="flex items-center justify-between border-b border-border-subtle px-5 py-4">
+      <div>
+        <h3 id="allergen-modal-title" class="font-display text-xl font-extrabold text-ink">
+          Allergene & Zusatzstoffe
+        </h3>
+        <p class="text-xs text-ink-muted">Vollständige Übersicht gemäß unserer Speisekarte</p>
+      </div>
+      <button
+        type="button"
+        id="allergen-close"
+        class="rounded-full p-2 text-stone-500 hover:bg-stone-100 hover:text-ink transition-colors cursor-pointer"
+        aria-label="Schließen"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+          <path d="M18 6 6 18M6 6l12 12"/>
+        </svg>
+      </button>
+    </div>
+
+    <div class="flex-1 overflow-y-auto px-5 py-5 pb-safe space-y-6">
+      <div>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-brand mb-3">Allergene (A – N)</h4>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {ALLERGENS.map((item) => (
+            <div class="flex items-start gap-2.5 rounded-xl border border-border-subtle bg-surface-warm px-3 py-2 text-xs">
+              <dt class="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-brand text-[11px] font-extrabold text-white shrink-0">
+                {item.code}
+              </dt>
+              <dd class="text-ink leading-snug pt-0.5">{item.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div>
+        <h4 class="text-xs font-extrabold uppercase tracking-wider text-amber-dark mb-3">Zusatzstoffe (1 – 13)</h4>
+        <dl class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          {ADDITIVES.map((item) => (
+            <div class="flex items-start gap-2.5 rounded-xl border border-border-subtle bg-surface-warm px-3 py-2 text-xs">
+              <dt class="inline-flex h-5 min-w-5 items-center justify-center rounded-md bg-amber-500 text-[11px] font-extrabold text-stone-950 shrink-0">
+                {item.code}
+              </dt>
+              <dd class="text-ink leading-snug pt-0.5">{item.label}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <p class="rounded-2xl border border-stone-200 bg-stone-50 p-3.5 text-xs text-ink-muted leading-relaxed">
+        {ALLERGEN_DISCLAIMER}
+      </p>
+    </div>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    const modal = document.getElementById('allergen-modal');
+    const backdrop = document.getElementById('allergen-backdrop');
+    const panel = document.getElementById('allergen-panel');
+
+    function openAllergens() {
+      modal?.classList.remove('hidden');
+      modal?.classList.add('flex');
+      document.body.classList.add('overflow-hidden');
+      requestAnimationFrame(() => {
+        backdrop?.classList.remove('opacity-0');
+        panel?.classList.remove('translate-y-full', 'sm:translate-y-4', 'sm:opacity-0');
+      });
+    }
+
+    function closeAllergens() {
+      backdrop?.classList.add('opacity-0');
+      panel?.classList.add('translate-y-full', 'sm:translate-y-4', 'sm:opacity-0');
+      document.body.classList.remove('overflow-hidden');
+      setTimeout(() => {
+        modal?.classList.add('hidden');
+        modal?.classList.remove('flex');
+      }, 240);
+    }
+
+    document.querySelectorAll('[data-open-allergens]').forEach((el) =>
+      el.addEventListener('click', openAllergens)
+    );
+    document.getElementById('allergen-close')?.addEventListener('click', closeAllergens);
+    backdrop?.addEventListener('click', closeAllergens);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && modal && !modal.classList.contains('hidden')) closeAllergens();
+    });
+  })();
+</script>

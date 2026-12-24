@@ -1,0 +1,145 @@
+---
+import { siteConfig } from '../data/siteConfig';
+---
+
+<section class="relative overflow-hidden bg-surface">
+  <!-- Subtle warm radial backdrop -->
+  <div
+    class="pointer-events-none absolute -top-24 right-0 h-[420px] w-[420px] rounded-full bg-amber-400/10 blur-3xl"
+    aria-hidden="true"
+  ></div>
+  <div
+    class="pointer-events-none absolute top-16 -left-24 h-[320px] w-[320px] rounded-full bg-brand/6 blur-3xl"
+    aria-hidden="true"
+  ></div>
+
+  <div class="relative mx-auto max-w-6xl px-4 pt-8 pb-10 sm:px-6 sm:pt-12 sm:pb-14 lg:pt-14 lg:pb-16">
+    <div class="grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Copy & CTAs -->
+      <div class="lg:col-span-7 text-center lg:text-left">
+        <div class="inline-flex items-center gap-2 rounded-full border border-amber-200 bg-amber-soft px-3.5 py-1.5 text-xs font-bold text-amber-dark mb-5">
+          <span class="h-1.5 w-1.5 rounded-full bg-brand"></span>
+          Nienburg (Weser) · Täglich {siteConfig.openingHours.displayTime}
+        </div>
+
+        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-ink leading-[1.05]">
+          {siteConfig.heroHeadline}
+          <span class="block mt-1.5 text-brand text-2xl sm:text-3xl lg:text-4xl font-bold">
+            Frisch zubereitet bei Baba Döner.
+          </span>
+        </h1>
+
+        <p class="mt-4 max-w-xl mx-auto lg:mx-0 text-base sm:text-lg text-ink-muted leading-relaxed">
+          {siteConfig.heroSubheadline}
+        </p>
+
+        <!-- Primary / Secondary CTAs -->
+        <div class="mt-7 flex flex-col sm:flex-row items-stretch sm:items-center justify-center lg:justify-start gap-3">
+          <a
+            href="#speisekarte"
+            class="inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 text-base font-bold text-white shadow-lg shadow-brand/25 hover:bg-brand-dark hover:-translate-y-0.5 active:translate-y-0 transition-all"
+          >
+            <span>Zur Speisekarte</span>
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </a>
+          <a
+            href={`tel:${siteConfig.phone.e164}`}
+            class="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300 bg-white px-6 py-3.5 text-base font-bold text-ink hover:bg-stone-50 hover:border-stone-400 transition-colors"
+          >
+            <svg class="h-4.5 w-4.5 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+            </svg>
+            <span>{siteConfig.phone.display}</span>
+          </a>
+        </div>
+
+        <!-- Compact USP Strip -->
+        <ul class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-2.5 text-xs sm:text-[13px] font-semibold text-ink">
+          <li class="inline-flex items-center gap-1.5 rounded-full bg-surface-warm border border-border-subtle px-3 py-1.5">
+            <span class="text-amber-500">★</span> 100 % Kalbfleisch
+          </li>
+          <li class="inline-flex items-center gap-1.5 rounded-full bg-surface-warm border border-border-subtle px-3 py-1.5">
+            <span class="text-amber-500">★</span> 24 Std. gereifter Teig
+          </li>
+          <li class="inline-flex items-center gap-1.5 rounded-full bg-surface-warm border border-border-subtle px-3 py-1.5">
+            <span class="text-amber-500">★</span> Hausgemachte Soßen
+          </li>
+          <li class="inline-flex items-center gap-1.5 rounded-full bg-surface-warm border border-border-subtle px-3 py-1.5">
+            <span class="text-brand">●</span> Lieferung ab 15 € (Barzahlung)
+          </li>
+        </ul>
+      </div>
+
+      <!-- Visual Hero Placeholder Card (ready to swap for original food photo later) -->
+      <div class="lg:col-span-5">
+        <div class="animate-float-slow relative mx-auto max-w-md lg:max-w-none rounded-[2rem] border border-stone-200 bg-gradient-to-br from-[#FFF9F2] via-[#FFFFFF] to-[#FEF2F2] p-6 sm:p-8 shadow-xl shadow-stone-900/5">
+          <!-- Decorative corner accents -->
+          <div class="absolute top-4 right-4 inline-flex items-center gap-1.5 rounded-full bg-white/90 border border-stone-200 px-3 py-1 text-[11px] font-bold text-stone-500 shadow-xs">
+            Bildplatzhalter
+          </div>
+
+          <!-- Stylized Culinary Showcase SVG -->
+          <div class="mx-auto flex items-center justify-center pt-4 pb-3">
+            <svg viewBox="0 0 280 210" class="w-full max-w-[280px] h-auto" role="img" aria-label="Illustration einer frischen Döner Tasche – Platzhalter für Originalfoto">
+              <defs>
+                <radialGradient id="heroGlow" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#F59E0B" stop-opacity="0.22"/>
+                  <stop offset="100%" stop-color="#F59E0B" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="breadGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#FCD34D"/>
+                  <stop offset="100%" stop-color="#D97706"/>
+                </linearGradient>
+              </defs>
+              <circle cx="140" cy="110" r="95" fill="url(#heroGlow)"/>
+              <!-- Plate shadow -->
+              <ellipse cx="140" cy="176" rx="95" ry="15" fill="#141413" opacity="0.08"/>
+              <!-- Back bread pocket -->
+              <path d="M52 118C52 58 92 26 140 26C188 26 228 58 228 118L198 166C160 180 120 180 82 166L52 118Z" fill="url(#breadGrad)" stroke="#B45309" stroke-width="4"/>
+              <!-- Filling: roasted meat -->
+              <path d="M68 108C76 74 106 58 140 58C174 58 204 74 212 108Z" fill="#78350F"/>
+              <path d="M84 96Q110 74 140 78Q170 82 196 96" stroke="#A16207" stroke-width="6" stroke-linecap="round" fill="none" opacity="0.6"/>
+              <!-- Fresh greens & tomatoes -->
+              <circle cx="96" cy="100" r="14" fill="#22C55E"/>
+              <circle cx="122" cy="90" r="16" fill="#16A34A"/>
+              <circle cx="156" cy="89" r="15" fill="#22C55E"/>
+              <circle cx="184" cy="100" r="14" fill="#15803D"/>
+              <circle cx="110" cy="98" r="10" fill="#DC2626"/>
+              <circle cx="168" cy="97" r="10" fill="#DC2626"/>
+              <path d="M126 95C132 88 148 88 154 95" stroke="#9333EA" stroke-width="4" stroke-linecap="round" fill="none"/>
+              <!-- Front crisp bread wrap -->
+              <path d="M62 112Q140 138 218 112L196 162Q140 178 84 162Z" fill="#FFFBEB" stroke="#D97706" stroke-width="3.5"/>
+              <!-- Sauce swirl -->
+              <path d="M88 106Q112 120 136 108Q160 120 192 106" stroke="#FFFFFF" stroke-width="6" stroke-linecap="round" fill="none"/>
+              <path d="M98 110Q122 118 142 110Q164 118 182 109" stroke="#D91B1B" stroke-width="3" stroke-linecap="round" fill="none"/>
+              <!-- Floating flame sparkles -->
+              <circle cx="48" cy="60" r="4" fill="#F59E0B"/>
+              <circle cx="232" cy="64" r="5" fill="#D91B1B" opacity="0.8"/>
+              <circle cx="222" cy="40" r="3" fill="#F59E0B"/>
+            </svg>
+          </div>
+
+          <!-- Highlight mini-card -->
+          <div class="mt-2 flex items-center justify-between gap-3 rounded-2xl bg-white border border-stone-200/90 p-3.5 shadow-sm">
+            <div>
+              <p class="text-[11px] font-bold uppercase tracking-wider text-brand">Haus-Spezialität</p>
+              <p class="font-display font-bold text-ink text-base">Baba Döner</p>
+              <p class="text-xs text-ink-muted">Chili-Cheese, Fleisch & Jalapeños</p>
+            </div>
+            <div class="text-right shrink-0">
+              <p class="font-display text-lg font-extrabold text-brand tabular-nums">9,50 €</p>
+              <a
+                href="#speisekarte"
+                class="text-xs font-bold text-ink underline decoration-brand/50 underline-offset-2 hover:text-brand transition-colors"
+              >
+                Auswählen →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

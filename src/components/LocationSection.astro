@@ -1,0 +1,116 @@
+---
+import { siteConfig } from '../data/siteConfig';
+---
+
+<section id="lieferinfos" class="bg-white border-t border-border-subtle py-14 sm:py-16">
+  <div class="mx-auto max-w-6xl px-4 sm:px-6">
+    <div class="reveal text-center max-w-2xl mx-auto mb-10">
+      <p class="text-xs font-extrabold uppercase tracking-widest text-brand">Service & Infos</p>
+      <h2 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mt-1">
+        Abholen oder liefern lassen
+      </h2>
+      <p class="mt-2 text-sm sm:text-base text-ink-muted">
+        Schnell, ehrlich und unkompliziert – direkt in Nienburg (Weser) und Umgebung.
+      </p>
+    </div>
+
+    <div class="grid gap-5 md:grid-cols-3">
+      <!-- Opening Hours -->
+      <div class="reveal rounded-3xl border border-border-subtle bg-surface-warm p-6">
+        <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+          <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-extrabold text-ink">Öffnungszeiten</h3>
+        <p class="mt-3 text-sm font-bold text-ink">{siteConfig.openingHours.displayDays}</p>
+        <p class="font-display text-2xl font-extrabold text-brand mt-0.5 tabular-nums">
+          {siteConfig.openingHours.displayTime}
+        </p>
+        <p class="mt-3 text-xs text-ink-muted leading-relaxed">
+          Bestellhotline täglich erreichbar unter{' '}
+          <a href={`tel:${siteConfig.phone.e164}`} class="font-bold text-ink underline decoration-brand/50 hover:text-brand">
+            {siteConfig.phone.display}
+          </a>.
+        </p>
+      </div>
+
+      <!-- Delivery & Payment -->
+      <div class="reveal rounded-3xl border border-border-subtle bg-surface-warm p-6">
+        <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-amber-100 text-amber-dark">
+          <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M5 17H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11v14"/>
+            <path d="M15 8h4l3 4v5h-2"/>
+            <circle cx="7.5" cy="17.5" r="2.5"/><circle cx="17.5" cy="17.5" r="2.5"/>
+          </svg>
+        </div>
+        <h3 class="font-display text-xl font-extrabold text-ink">Lieferservice & Zahlung</h3>
+        <ul class="mt-3 space-y-2 text-sm text-ink">
+          <li class="flex items-center justify-between gap-2 border-b border-border-subtle pb-1.5">
+            <span class="text-ink-muted">Stadt Nienburg</span>
+            <strong class="tabular-nums">ab 15,00 €</strong>
+          </li>
+          <li class="flex items-center justify-between gap-2 border-b border-border-subtle pb-1.5">
+            <span class="text-ink-muted">Außerhalb Nienburg</span>
+            <strong class="tabular-nums">ab 25,00 €</strong>
+          </li>
+          <li class="flex items-center justify-between gap-2 border-b border-border-subtle pb-1.5">
+            <span class="text-ink-muted">Abholung vor Ort</span>
+            <strong class="text-emerald-700">ohne Mindestwert</strong>
+          </li>
+          <li class="flex items-center justify-between gap-2 pt-0.5">
+            <span class="text-ink-muted">Zahlungsart</span>
+            <strong>{siteConfig.delivery.paymentNote}</strong>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Location & Privacy-friendly Route Card -->
+      <div id="standort" class="reveal rounded-3xl border border-border-subtle bg-surface-warm p-6 flex flex-col justify-between">
+        <div>
+          <div class="mb-4 inline-flex h-11 w-11 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+            <svg class="h-5.5 w-5.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>
+            </svg>
+          </div>
+          <h3 class="font-display text-xl font-extrabold text-ink">Besuche uns</h3>
+          <address class="mt-3 not-italic text-sm leading-relaxed text-ink">
+            <strong class="block">{siteConfig.brandName}</strong>
+            {siteConfig.address.street}<br />
+            {siteConfig.address.postalCode} {siteConfig.address.city}
+          </address>
+          <p class="mt-2 text-[11px] text-ink-muted">
+            Kein Cookie-Tracking: Die Kartenansicht wird erst beim Klick extern in Google Maps geöffnet.
+          </p>
+        </div>
+
+        <a
+          href={siteConfig.mapsUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="mt-5 inline-flex items-center justify-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white hover:bg-brand transition-colors"
+        >
+          <span>Route in Google Maps öffnen</span>
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <!-- Quality Strip -->
+    <div class="reveal mt-8 grid gap-3 sm:grid-cols-3 rounded-3xl border border-stone-200 bg-gradient-to-r from-[#FFF9F2] via-white to-[#FEF2F2] p-5 sm:p-6">
+      {siteConfig.usps.map((usp) => (
+        <div class="flex items-center gap-3">
+          <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-amber-400/25 text-amber-dark font-bold">
+            ★
+          </span>
+          <div>
+            <p class="font-display text-sm sm:text-base font-extrabold text-ink">{usp.label}</p>
+            <p class="text-xs text-ink-muted">{usp.detail}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>

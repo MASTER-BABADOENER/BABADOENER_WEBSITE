@@ -1,0 +1,32 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBottomNav from '../components/MobileBottomNav.astro';
+import { siteConfig } from '../data/siteConfig';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title={`Seite nicht gefunden – ${siteConfig.brandName}`}
+  noIndex={true}
+>
+  <Header isHome={false} />
+  <main id="main-content" class="flex-1 flex items-center justify-center bg-surface-warm px-4 py-20">
+    <div class="max-w-md text-center rounded-3xl border border-border-subtle bg-white p-8 shadow-sm">
+      <p class="font-display text-6xl font-extrabold text-brand">404</p>
+      <h1 class="font-display text-2xl font-extrabold text-ink mt-3">Seite nicht gefunden</h1>
+      <p class="mt-2 text-sm text-ink-muted">
+        Diese Seite existiert leider nicht – aber unsere frischen Döner und Pizzen warten auf der Speisekarte!
+      </p>
+      <a
+        href={withBase('/#speisekarte')}
+        class="mt-6 inline-flex items-center justify-center rounded-full bg-brand px-6 py-3 text-sm font-bold text-white shadow-md hover:bg-brand-dark transition-colors"
+      >
+        Zur Speisekarte
+      </a>
+    </div>
+  </main>
+  <Footer isHome={false} />
+  <MobileBottomNav isHome={false} />
+</BaseLayout>

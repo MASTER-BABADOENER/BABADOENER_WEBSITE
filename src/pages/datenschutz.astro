@@ -1,0 +1,193 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import MobileBottomNav from '../components/MobileBottomNav.astro';
+import { siteConfig } from '../data/siteConfig';
+import { withBase } from '../utils/paths';
+---
+
+<BaseLayout
+  title={`Datenschutzerklärung – ${siteConfig.brandName} Nienburg (Weser)`}
+  description={`Informationen zum Datenschutz und zur Datenverarbeitung gemäß DSGVO & TDDDG bei ${siteConfig.brandName} in Nienburg (Weser).`}
+  canonicalPath="/datenschutz/"
+>
+  <Header isHome={false} />
+
+  <main id="main-content" class="flex-1 bg-surface-warm py-10 sm:py-14">
+    <article class="mx-auto max-w-3xl px-4 sm:px-6">
+      <a
+        href={withBase('/')}
+        class="inline-flex items-center gap-1.5 text-xs font-bold text-ink-muted hover:text-brand transition-colors mb-6"
+      >
+        ← Zurück zur Startseite
+      </a>
+
+      <div class="rounded-3xl border border-border-subtle bg-white p-6 sm:p-10 shadow-sm space-y-8">
+        <header class="border-b border-border-subtle pb-5">
+          <p class="text-xs font-extrabold uppercase tracking-widest text-brand">Rechtliches</p>
+          <h1 class="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-ink mt-1">
+            Datenschutzerklärung
+          </h1>
+          <p class="mt-2 text-xs text-ink-muted">Stand: {siteConfig.legal.lastUpdated}</p>
+        </header>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">1. Verantwortlicher</h2>
+          <p>
+            Verantwortlich für die Datenverarbeitung auf dieser Website im Sinne der
+            Datenschutz-Grundverordnung (DSGVO) ist:
+          </p>
+          <p>
+            <strong>{siteConfig.brandName}</strong><br />
+            Inhaber: {siteConfig.owner}<br />
+            {siteConfig.address.street}<br />
+            {siteConfig.address.postalCode} {siteConfig.address.city}<br />
+            Telefon: <a href={`tel:${siteConfig.phone.e164}`} class="font-semibold text-brand hover:underline">{siteConfig.phone.display}</a><br />
+            E-Mail: <a href={`mailto:${siteConfig.email}`} class="font-semibold text-brand hover:underline">{siteConfig.email}</a>
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">2. Grundsatz: Kein Tracking & kein Cookie-Banner</h2>
+          <p class="text-ink-muted">
+            Diese Website verwendet <strong>keine</strong> Analyse-Tools (wie Google Analytics),
+            <strong>keine</strong> Werbe-Tracker, <strong>keine</strong> Social-Media-Plugins und
+            <strong>keine</strong> zustimmungspflichtigen Cookies. Alle Schriftarten werden lokal
+            von unserem eigenen Server ausgeliefert – es findet beim Seitenaufruf keine Verbindung
+            zu Google Fonts oder anderen externen CDNs statt.
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">3. Hosting über GitHub Pages & Server-Logfiles</h2>
+          <p class="text-ink-muted">
+            Diese Website wird als statische Website über den Dienst <strong>GitHub Pages</strong>
+            der GitHub Inc. (88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA)
+            bereitgestellt. Bei jedem Aufruf dieser Website erhebt GitHub automatisch technische
+            Zugriffsdaten in sogenannten Server-Logfiles (z. B. IP-Adresse, Datum und Uhrzeit des
+            Zugriffs, Browsertyp und -version, Betriebssystem, Referrer-URL).
+          </p>
+          <p class="text-ink-muted">
+            Die Verarbeitung erfolgt auf Grundlage unseres berechtigten Interesses an einer
+            sicheren, stabilen und zuverlässigen Bereitstellung dieser Website (Art. 6 Abs. 1 lit. f
+            DSGVO). Eine Datenübermittlung in die USA erfolgt auf Grundlage des EU-U.S. Data
+            Privacy Frameworks (DPF), unter dem die GitHub Inc. zertifiziert ist, bzw. auf Basis
+            von Standardvertragsklauseln. Weitere Informationen finden Sie in der
+            Datenschutzerklärung von GitHub:{' '}
+            <a
+              href="https://docs.github.com/de/site-policy/privacy-policies/github-general-privacy-statement"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-brand hover:underline break-all"
+            >
+              docs.github.com/de/site-policy/privacy-policies
+            </a>.
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">4. TLS-/SSL-Verschlüsselung</h2>
+          <p class="text-ink-muted">
+            Diese Seite nutzt aus Sicherheitsgründen und zum Schutz der Übertragung vertraulicher
+            Inhalte eine HTTPS-/TLS-Verschlüsselung.
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">
+            5. Lokaler Speicher (Warenkorb) & PWA-Offline-Cache
+          </h2>
+          <p class="text-ink-muted">
+            Damit Ihre ausgewählten Speisen, die gewählte Bestellart (Lieferung/Abholung) sowie
+            freiwillig eingetragene Bestellangaben (Name, Adresse, Wunschzeit) beim Neuladen der
+            Seite erhalten bleiben, speichern wir diese ausschließlich <strong>lokal in Ihrem
+            Browser</strong> (<code class="rounded bg-stone-100 px-1 py-0.5 text-xs">localStorage</code>).
+            Es erfolgt keine automatische Übertragung dieser Daten an unseren Server oder Dritte.
+            Zusätzlich nutzt unsere Progressive Web App (PWA) einen lokalen Service-Worker-Cache,
+            um die Speisekarte auch bei schwacher Internetverbindung schnell anzuzeigen.
+          </p>
+          <p class="text-ink-muted">
+            Rechtsgrundlage hierfür ist § 25 Abs. 2 Nr. 2 TDDDG (technisch erforderlich für den
+            von Ihnen ausdrücklich gewünschten Warenkorb-/Bestellservice). Sie können die lokal
+            gespeicherten Daten jederzeit über den Button „Leeren“ im Warenkorb oder in den
+            Einstellungen Ihres Browsers löschen.
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">6. Kontakt & Bestellungen (Telefon, E-Mail, WhatsApp)</h2>
+          <p class="text-ink-muted">
+            Wenn Sie uns per <strong>Telefon</strong> oder <strong>E-Mail</strong> kontaktieren
+            bzw. eine Bestellung aufgeben, werden Ihre Angaben (z. B. Name, Telefonnummer,
+            Lieferadresse, Bestellinhalt) ausschließlich zur Bearbeitung Ihrer Anfrage bzw. zur
+            Vertragserfüllung verarbeitet (Art. 6 Abs. 1 lit. b DSGVO).
+          </p>
+          <p class="text-ink-muted">
+            Wenn Sie aktiv auf den Button <strong>„Per WhatsApp bestellen“</strong> klicken, wird
+            der externe Dienst <strong>WhatsApp</strong> (WhatsApp Ireland Limited, Merrion Road,
+            Dublin 4, D04 X2K5, Irland) in einem neuen Tab bzw. Ihrer WhatsApp-App geöffnet. Erst
+            wenn Sie die vorausgefüllte Nachricht dort selbst absenden, werden Ihre Bestelldaten an
+            uns übermittelt. Bitte beachten Sie, dass dabei auch Daten durch WhatsApp verarbeitet
+            werden (siehe{' '}
+            <a
+              href="https://www.whatsapp.com/legal/privacy-policy-eea"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-brand hover:underline"
+            >
+              WhatsApp Datenschutzhinweise
+            </a>). Wenn Sie WhatsApp nicht nutzen möchten, können Sie Ihre Bestellung jederzeit
+            alternativ direkt per Telefon aufgeben.
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">7. Externer Link zu Google Maps</h2>
+          <p class="text-ink-muted">
+            Auf unserer Website ist <strong>keine</strong> interaktive Google-Maps-Karte direkt
+            eingebettet. Erst wenn Sie aktiv auf den Link „Route in Google Maps öffnen“ klicken,
+            verlassen Sie unsere Website und wechseln zu Google Maps (Google Ireland Limited,
+            Gordon House, Barrow Street, Dublin 4, Irland).
+          </p>
+        </section>
+
+        <section class="space-y-2 text-sm sm:text-[15px] leading-relaxed text-ink">
+          <h2 class="font-display text-lg font-extrabold text-ink">8. Ihre Rechte als betroffene Person</h2>
+          <p class="text-ink-muted">
+            Sie haben gegenüber uns nach der DSGVO jederzeit folgende Rechte hinsichtlich der Sie
+            betreffenden personenbezogenen Daten:
+          </p>
+          <ul class="list-disc pl-5 space-y-1 text-ink-muted">
+            <li>Recht auf Auskunft (Art. 15 DSGVO)</li>
+            <li>Recht auf Berichtigung (Art. 16 DSGVO)</li>
+            <li>Recht auf Löschung (Art. 17 DSGVO)</li>
+            <li>Recht auf Einschränkung der Verarbeitung (Art. 18 DSGVO)</li>
+            <li>Recht auf Datenübertragbarkeit (Art. 20 DSGVO)</li>
+            <li>Recht auf Widerspruch gegen die Verarbeitung (Art. 21 DSGVO)</li>
+          </ul>
+          <p class="text-ink-muted pt-1">
+            Zudem steht Ihnen ein Beschwerderecht bei einer Datenschutz-Aufsichtsbehörde zu.
+            Zuständige Behörde in Niedersachsen ist:
+          </p>
+          <p class="text-ink-muted">
+            <strong>{siteConfig.legal.supervisoryAuthority.name}</strong><br />
+            {siteConfig.legal.supervisoryAuthority.street}<br />
+            {siteConfig.legal.supervisoryAuthority.city}<br />
+            <a
+              href={siteConfig.legal.supervisoryAuthority.website}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-brand hover:underline"
+            >
+              {siteConfig.legal.supervisoryAuthority.website}
+            </a>
+          </p>
+        </section>
+      </div>
+    </article>
+  </main>
+
+  <Footer isHome={false} />
+  <MobileBottomNav isHome={false} />
+</BaseLayout>
